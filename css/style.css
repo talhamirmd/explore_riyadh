@@ -1,0 +1,83 @@
+/* ==================================================================
+   Colours, lettering and the page around the app.
+   To change the colours of the whole site, edit the list in section 1.
+   ".live" means movement is switched on. Without it the page is still.
+   ================================================================== */
+
+/* ---------- 1. Fonts and colours ---------- */
+@font-face { font-family: "Schibsted Grotesk"; src: url(../fonts/schibsted-grotesk.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url(../fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --paper: #ffffff;        /* page background */
+  --soft: #f1f1ef;         /* light grey sections */
+  --ink: #16181d;          /* text and buttons */
+  --quiet: #5d626b;        /* quieter text */
+  --line: #dcdcd9;         /* thin lines */
+  --main: #1f3a5c;         /* navy, the one main colour */
+  --main-2: #11233a;       /* navy in the shadow: side of the data layer */
+  --main-soft: #d9e0e8;    /* navy, very light: the filters of the dashboard */
+  --dark: #1b1d22;         /* skills and certificates */
+
+  --routes: #2d2f36;       /* one deep colour per project */
+  --invoices: #2a413b;
+  --sales: #1f3a5c;
+  --ai: #10151e;
+
+  /* Drawings: front and shaded side (2) */
+  --art: #3f5f85;   --art-2: #2c4564;
+
+  --nav: 0px;              /* this app has no menu */
+  --edge: max(20px, 5vw, calc((100vw - 1240px) / 2));   /* margin left and right of everything */
+  --tall: 100vh;           /* height of the screen */
+}
+/* on phones: the height that is left when the browser shows its own bars */
+@supports (height: 100svh) { :root { --tall: 100svh; } }
+
+/* ---------- 2. Basics ---------- */
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 17px/1.55 "Schibsted Grotesk", system-ui, sans-serif; color: var(--ink); overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-weight: 700; line-height: 1.07; letter-spacing: -.028em; text-wrap: balance; }
+h1 { font-size: clamp(38px, min(4.9vw, 9.4vh), 74px); }
+h2 { font-size: clamp(31px, min(3.5vw, 7vh), 52px); }
+h3 { font-size: clamp(20px, min(1.75vw, 3.9vh), 24px); letter-spacing: -.02em; }
+h1:focus, h2:focus { outline: none; }
+svg { display: block; overflow: visible; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--main); outline-offset: 4px; border-radius: 4px; }
+.page { position: relative; background: var(--paper); overflow-x: clip; }
+.page[hidden] { display: none; }
+.lead { font-size: clamp(17px, min(1.45vw, 3vh), 21px); line-height: 1.5; }
+.made-with { font-weight: 600; }
+.proj-text p, .project-intro .lead, .job p, .job-now p, .skills-top p { text-wrap: balance; }      /* no lonely word on the last line */
+
+.btn { display: inline-block; background: var(--ink); color: #fff; border-radius: 6px; padding: 11px 20px; font-weight: 600; text-decoration: none; transition: background .2s, transform .15s; }
+.btn:hover { background: var(--main); }
+.btn:active { transform: scale(.97); }
+.btn-plain { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px #16181d52; }
+.btn-plain:hover { background: #16181d12; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* These pictures move while you scroll. Telling the browser early keeps it smooth. */
+.live .layer, .live [data-fly] { will-change: transform; }
+
+/* ---------- 11. Project pages ---------- */
+.project-top { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 28px; padding: calc(var(--nav) + 22px) var(--edge) 0; background: var(--p); color: #fff; }
+.project-top h1 { grid-column: span 2; font-size: clamp(38px, min(4.3vw, 9.4vh), 62px); }
+.project-top :focus-visible, .next:focus-visible { outline-color: #fff; }
+.next:focus-visible { outline-offset: -8px; }
+.back { grid-column: 1 / -1; justify-self: start; font-weight: 600; text-underline-offset: 4px; padding: 6px 0 14px; }
+.project-intro .btn { margin-top: 16px; background: #fff; color: var(--ink); }
+.project-intro .btn:hover { background: #dfe1e4; }
+
+/* ---------- 13. Tablets and phones ---------- */
+@media (max-width: 980px) {
+  .project-top { grid-template-columns: minmax(0, 1fr); }
+  .project-top h1 { grid-column: auto; font-size: clamp(36px, 6.5vw, 58px); }
+  .project-intro { margin-top: 18px; }
+}

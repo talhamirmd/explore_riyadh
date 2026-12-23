@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore Riyadh</title>
+<meta name="description" content="Twelve places to see in Riyadh, with photos, a map, a day planner and a film.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/theme.css">
+<!-- "live" switches the movement on. Visitors who turned animations off on their device get a still page. -->
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.className = 'live';</script>
+<script src="js/react/react.js" defer></script>
+<script src="js/react/react-dom.js" defer></script>
+<script src="js/react/htm.js" defer></script>
+<script src="js/react-parts.js" defer></script>
+<script src="js/places.js" defer></script>
+<script src="js/explore.js" defer></script>
+<script src="js/film.js" defer></script>
+<script src="js/start.js" defer></script>
+</head>
+<body>
+<main class="page project ai" data-page="ai" style="--p:var(--ai)">
+  <div class="ai-top">
+    <h1>Explore Riyadh</h1>
+    <!-- The photos, the map and the day out are a React part: see js/explore.js. The places are in places.js -->
+    <div data-react="Explore"></div>
+  </div>
+  <section class="film-part">
+    <h2>Fly through Riyadh</h2>
+    <p class="lead">All twelve places in one flight. The camera goes in through a door, a window or the gap in a tower, and comes out at the next place.</p>
+    <!-- See js/film.js -->
+    <div data-react="Film"></div>
+  </section>
+  <section class="ai-about">
+    <p>Opening times, tickets and access change, so check them before you go.</p>
+    <p>This page was built together with an AI assistant. The photos come from Wikimedia Commons and were made smaller. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</p>
+  </section>
+</main>
+</body>
+</html>
